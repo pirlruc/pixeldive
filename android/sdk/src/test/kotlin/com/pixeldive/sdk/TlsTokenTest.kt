@@ -26,12 +26,14 @@ class TlsTokenTest {
 
     @Test
     fun offHostCleartextIsRefused() {
-        val rest = assertThrows<IllegalArgumentException> {
-            requireTlsForToken("http://files.example", "secret")
-        }
-        val grpc = assertThrows<IllegalArgumentException> {
-            requireLoopbackForInsecureToken("files.example", "secret")
-        }
+        val rest =
+            assertThrows<IllegalArgumentException> {
+                requireTlsForToken("http://files.example", "secret")
+            }
+        val grpc =
+            assertThrows<IllegalArgumentException> {
+                requireLoopbackForInsecureToken("files.example", "secret")
+            }
         assertEquals(rest.message, grpc.message)
     }
 }
