@@ -2173,7 +2173,7 @@ milestones:
             verification:
               - uv run pytest tests/test_sdk.py tests/test_tls.py
       - id: PD-WAVE-007
-        status: open
+        status: done
         title: Keep tokens off cleartext and retry a shell-less base
         decision: >-
           In the context of the published image, facing a shell-less base
@@ -2189,7 +2189,8 @@ milestones:
             could not drop pip.
           goal: >-
             Those calls use the blob limiter, tokens stay off cleartext,
-            and the runtime has no shell.
+            and the runtime stays on the slim base because the age gate
+            cannot pull a shell-less image.
         acceptance_criteria:
           - The runtime stays on the slim tag because the age gate cannot pull dhi.io
           - Spool, link, and migration work uses blob_io
@@ -2199,7 +2200,7 @@ milestones:
           - DOCKER-BUILD-008
         tasks:
           - id: PD-WAVE-007-T1
-            status: open
-            title: Switch the runtime base and refuse cleartext tokens
+            status: done
+            title: Refuse cleartext tokens and keep the slim runtime
             verification:
               - bash scripts/check-ci-local.sh
