@@ -12,16 +12,16 @@ Async image-processing sessions over HTTP and gRPC.
 | User | non-root `65532:65532` |
 | Ports | `8000` HTTP, `50051` gRPC |
 
-Release `0.4.0` is the current image. Prefer a digest. Tags `0.1.0`, `0.2.0`, and `0.3.0` stay published.
+Release `0.5.0` is the current image. Prefer a digest. Tags `0.1.0`, `0.2.0`, `0.3.0`, and `0.4.0` stay published.
 
 | Tag | Digest |
 |-----|--------|
-| `0.4.0` / `latest` | `sha256:a033dd2b4de410f79d544dda9ce54bec9b0e64bca72e3b0dc9c109b7d4994381` (tag index) |
-| `0.4.0` `linux/amd64` | `sha256:8d2ed133342e2a4e968a3f5be07e5c7dfe05f80959778dcaa9b9177affd63635` |
+| `0.5.0` / `latest` | `sha256:ad765faf339638c4939bd2b429170a14540ce0c9fc8da47934eacdec856f65e6` (tag index) |
+| `0.5.0` `linux/amd64` | `sha256:2ca804caf3d3a55c1836cd5a8f41bffd1f2e1003417e1a0b3629bc245bdd5e9b` |
 
 ```bash
-docker pull ghcr.io/pirlruc/pixeldive:0.4.0
-docker pull ghcr.io/pirlruc/pixeldive@sha256:8d2ed133342e2a4e968a3f5be07e5c7dfe05f80959778dcaa9b9177affd63635
+docker pull ghcr.io/pirlruc/pixeldive:0.5.0
+docker pull ghcr.io/pirlruc/pixeldive@sha256:2ca804caf3d3a55c1836cd5a8f41bffd1f2e1003417e1a0b3629bc245bdd5e9b
 ```
 
 `ci-run-*` tags are ephemeral CI handoff tags. They are not a release.
@@ -46,7 +46,7 @@ docker run --rm \
   -e AUTH_REQUIRED=true \
   -e API_KEYS \
   -v pixeldive-images:/data/images \
-  ghcr.io/pirlruc/pixeldive:0.4.0
+  ghcr.io/pirlruc/pixeldive:0.5.0
 ```
 
 ## License

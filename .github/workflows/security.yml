@@ -121,7 +121,7 @@ jobs:
 
   published-image-rescan:
     # Scheduled and main only. Pull requests already build and scan the
-    # candidate image. linux/amd64 digest of tag 0.4.0.
+    # candidate image. linux/amd64 digest of tag 0.5.0.
     if: github.event_name == 'schedule' || github.ref == 'refs/heads/main'
     permissions:
       actions: read
@@ -130,7 +130,7 @@ jobs:
       packages: read
     uses: pirlruc/containerdevops/.github/workflows/container-published-rescan.yml@b1cf0dead2b1a501bf1433fe72cdbbdad4e9132d # 6.10.0
     with:
-      image: ghcr.io/pirlruc/pixeldive@sha256:8d2ed133342e2a4e968a3f5be07e5c7dfe05f80959778dcaa9b9177affd63635
+      image: ghcr.io/pirlruc/pixeldive@sha256:2ca804caf3d3a55c1836cd5a8f41bffd1f2e1003417e1a0b3629bc245bdd5e9b
       scripts_ref: b1cf0dead2b1a501bf1433fe72cdbbdad4e9132d # 6.10.0
       blocking: false
       pkg_types: os,library
